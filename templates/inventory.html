@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="text-success">➕ Add Medicine</h2>
+  <form method="POST" action="/add" class="row g-3">
+    <div class="col-md-3">
+      <label class="form-label">Barcode</label>
+      <div class="input-group">
+        <input class="form-control" name="barcode" id="barcode" placeholder="Scan or Enter" required>
+        <button type="button" class="btn btn-primary" id="scanBtn">📷 Scan Barcode</button>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Name</label>
+      <input class="form-control" name="name" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Batch No</label>
+      <input class="form-control" name="batch" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Expiry</label>
+      <input class="form-control" type="date" name="expiry" required>
+    </div>
+    <div class="col-md-1">
+      <label class="form-label">Qty</label>
+      <input class="form-control" type="number" name="qty" required>
+    </div>
+    <div class="col-md-1">
+      <label class="form-label">Price</label>
+      <input class="form-control" type="number" step="0.01" name="price" required>
+    </div>
+    <div class="col-12 text-end">
+      <button type="submit" class="btn btn-success">Save Medicine</button>
+    </div>
+  </form>
+
+  <!-- Hidden camera section -->
+  <div id="cameraSection" class="mt-4" style="display:none;">
+    <h5 class="text-secondary">📷 Scanning...</h5>
+    <video id="video" width="300" height="200" class="border rounded"></video>
+    <button type="button" class="btn btn-danger mt-2" id="closeBtn">Close Camera</button>
+  </div>
+</div>
+
+<!-- ZXing Barcode Scanner Script -->
+<script src="https://unpkg.com/@zxing/library@latest"></script>
+<script>
+  const codeReader = new ZXing.BrowserBarcodeReader();
+  const scanBtn = document.getElementById('scanBtn');
+  const closeBtn = document.getElementById('closeBtn');
+  const cameraSection = document.getElementById('cameraSection');
+
+  let streamActive = false;
+
+  scanBtn.addEventListener('click', () => {
+    cameraSection.style.display = 'block';
+    if (!streamActive) {
+      codeReader.decodeFromVideoDevice(null, 'video', (result, err) => {
+        if (result) {
+          document.getElementById('barcode').value = result.text;
+          // Auto-close after successful scan
+          cameraSection.style.display = 'none';
+          codeReader.reset();
+          streamActive = false;
+        }
+        if (err && !(err instanceof ZXing.NotFoundException)) {
+          console.error(err);
+        }
+      });
+      streamActive = true;
+    }
+  });
+
+  closeBtn.addEventListener('click', () => {
+    cameraSection.style.display = 'none';
+    codeReader.reset();
+    streamActive = false;
+  });
+</script>
+{% endblock %}

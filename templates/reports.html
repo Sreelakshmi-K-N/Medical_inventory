@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reports</h2>
+<p>Total Sales: {{ total_sales }}</p>
+<h4>Top Selling Medicines</h4>
+<ul>
+  {% for item in top_items %}
+    <li>{{ item.name }} (Sold: {{ item.sold }})</li>
+  {% endfor %}
+</ul>
+{% endblock %}

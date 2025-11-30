@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Alerts</h2>
+<h4>Expiring Soon</h4>
+<ul>
+  {% for item in expiring %}
+    <li>{{ item.name }} (Expiry: {{ item.expiry_date }})</li>
+  {% endfor %}
+</ul>
+
+<h4>Low Stock</h4>
+<ul>
+  {% for item in low_stock %}
+    <li>{{ item.name }} (Qty: {{ item.quantity }})</li>
+  {% endfor %}
+</ul>
+{% endblock %}

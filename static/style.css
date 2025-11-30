@@ -1,0 +1,52 @@
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #F8F9FA;
+}
+
+h2, h4 {
+  color: #2C7BE5;
+  font-weight: 600;
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+}
+
+.table th {
+  background-color: #2C7BE5;
+  color: white;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #E9F5FF;
+  transition: 0.3s;
+}
+
+.btn-success {
+  background-color: #28A745;
+  border: none;
+}
+
+.btn-danger {
+  background-color: #DC3545;
+  border: none;
+}
+
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.alert-expiring {
+  background-color: #fff3cd;
+  border-left: 5px solid #ffc107;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.alert-lowstock {
+  background-color: #f8d7da;
+  border-left: 5px solid #dc3545;
+  padding: 10px;
+  margin-bottom: 10px;
+}
